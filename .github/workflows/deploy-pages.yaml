@@ -18,14 +18,14 @@ jobs:
     - uses: actions/checkout@v7.0.1
     - uses: actions/configure-pages@v6.0.0
       id: pages
-    - uses: actions/setup-go@v7.0.0
+    - uses: actions/setup-go@v7.1.0
       with:
         go-version: stable
     - name: build pages
       run: |
         make build
         ./podbard -C docs/ja build
-    - uses: actions/upload-pages-artifact@v5.0.0
+    - uses: actions/upload-pages-artifact@v5.0.1
       with:
         path: docs/ja/public
     - uses: actions/deploy-pages@v5.0.1
